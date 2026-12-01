@@ -1,27 +1,54 @@
-# Local USB sensor dashboard (Windows)
+# Dashboard and firmware setup
 
-1. Upload micro_garden_ui/micro_garden_ui.ino to Arduino Uno.
-2. Close Arduino Serial Monitor and Serial Plotter. Keep pump power disconnected during sensor testing.
-3. Open PowerShell in this project folder and run:
+## Start the UI
+
+Use Windows PowerShell and Node.js. Open PowerShell in the repository root and run `node server.cjs`, then visit [http://127.0.0.1:3000](http://127.0.0.1:3000). Keep PowerShell open. This local server serves the HTML, JavaScript, and API. Use the URL to open the dashboard. With the Arduino disconnected, plant profiles and examples are available for preview.
+
+## Upload and connect an Arduino Uno
+
+1. Disconnect the pumps' and grow light's load power for bench testing. Connect the Uno by USB.
+2. Stop the dashboard server with **Ctrl+C**. Close Serial Monitor and Serial Plotter if open.
+3. In Arduino IDE, open [micro_garden_ui.ino](../micro_garden_ui/micro_garden_ui.ino). Install **Arduino AVR Boards**, **DHT sensor library by Adafruit**, and **Adafruit Unified Sensor** if missing.
+4. Select **Arduino Uno** and the actual USB serial port. Click **Verify**, then **Upload**. Wait for **Done uploading**.
+5. In the repository root, start the server using the board's actual port:
 
 ```powershell
+[System.IO.Ports.SerialPort]::GetPortNames()
+$env:ARDUINO_PORT = 'COM5' # Replace with the USB port shown in Device Manager
 node server.cjs
 ```
 
-4. Open http://127.0.0.1:3000 in your browser. Do not open index.html directly.
-5. Stop the server with Ctrl+C before reopening Serial Monitor.
+| Device | Uno signal pin |
+| --- | --- |
+| Soil probes 1–4, analog output | A1–A4 respectively |
+| Ambient light, analog output | A0 |
+| DHT11 data | D2 |
+| Pump 1 relay input | D8, active low |
+| Pump 2 relay input | D6, active low |
+| Grow-light relay input | D7, active high |
 
-Default port: COM5, 9600 baud. To select another port:
+## Initial configuration
 
-```powershell
-$env:ARDUINO_PORT = 'COM6'
-node server.cjs
-```
+- In **Control options**, enter the local time and click **Set Arduino time**. Set it again after a board reset. Auto lighting stays off until the clock is set.
+- Choose **Custom · Individual control** or apply a plant group. Plant profiles set soil thresholds and a daily automatic-light window centered on noon. Temperature and humidity targets drive warnings.
+- In **Irrigation**, assign the probes to the pumps and choose each pump's watering rule. Verify the mapping with the loads disconnected. Unlocking a pump can immediately trigger watering if its soil rule is met.
+- Under **Light calibration**, capture or enter the covered and uncovered A0 readings and apply them. Confirm sensor and relay behavior before powering the loads.
 
-Requires Node.js and Windows PowerShell; no npm packages are needed.
-The serial reader retries every three seconds when a port cannot be opened.
-The dashboard marks data stale after five seconds without telemetry.
-Use **Water now** for one 2-second watering cycle when Arduino is connected and the pump is idle.
-The dashboard waits for Arduino to acknowledge the command. The firmware still enforces the 30-second settling period and watering lockout.
-If watering is locked, check the sensors, reservoir, and tubing. To clear the lock, stop the server, send `RESET_WATER_LOCK` with **New Line** at **9600 baud** in Arduino Serial Monitor, then close Serial Monitor and restart the server.
-LIGHT_RAW is not meaningful while A0 is disconnected. Calibrate soil thresholds.
+## Verify and troubleshoot
+
+- Expect **Live · COMx** and an advancing **Last sample** in the dashboard. To check the backend, run `Invoke-RestMethod http://127.0.0.1:3000/api/status` twice a few seconds apart. Look for `fresh: true` and a changing `lastAt`.
+- **No COM port**. Check Device Manager, try a known-good USB data cable and a different port, and identify the USB serial adapter before starting the dashboard.
+- **Port busy**. Stop the dashboard server before uploading or using Serial Monitor. Closing the browser tab leaves the server running.
+- **Waiting for data**. Check the selected port and use the current Uno firmware. The serial bridge uses **9600 baud** and reconnects after 12 seconds without telemetry.
+- **Only temperature/humidity unavailable**. Check the DHT11 data wire on D2, supply, and ground. Check the pull-up if using a bare sensor.
+
+## Where to make changes
+
+| File | Responsibility |
+| --- | --- |
+| [index.html](index.html) and [app.js](app.js) | Dashboard layout, alerts, logs, and controls |
+| [plant-profiles.json](plant-profiles.json) | Plant group labels and displayed targets |
+| [server.cjs](../server.cjs) and [serial-reader.ps1](../serial-reader.ps1) | HTTP API and Windows USB serial bridge |
+| [micro_garden_ui.ino](../micro_garden_ui/micro_garden_ui.ino) | Active Uno sketch, relay logic, schedules, and stored settings |
+
+Refresh the browser after changing the UI. Restart the server after changing the backend, serial bridge, or profile JSON. Keep the firmware thresholds and lighting hours in sync with the profile JSON. Recompile and upload after firmware changes.
