@@ -5,6 +5,27 @@
 
 Micro Garden is an automated indoor smart irrigation system designed to monitor soil moisture and water plants automatically. The system uses multiple soil moisture sensors and water pumps to create independent watering zones and maintain optimal plant conditions.
 
+## Open the dashboard on Windows
+
+Install Node.js and use Windows PowerShell. From the repository root, run:
+
+```powershell
+node server.cjs
+```
+
+Open [the local dashboard](http://127.0.0.1:3000) in your browser and leave the terminal running. The page supports offline previews. Live readings and hardware controls require a USB-connected Arduino Uno. No npm installation is required.
+
+The server defaults to `COM5`. For live use, check **Device Manager → Ports (COM & LPT)** and set the actual port in the same PowerShell window before starting the server:
+
+```powershell
+$env:ARDUINO_PORT = 'COM5' # Replace with your board's actual port
+node server.cjs
+```
+
+Press **Ctrl+C** in the server terminal to release the port before uploading firmware or opening Arduino Serial Monitor.
+
+See the [dashboard and firmware setup guide](dashboard/README.md) for flashing, wiring, initial configuration, troubleshooting, and source file locations.
+
 ## Features
 
 - Automatic soil moisture monitoring  
