@@ -41,6 +41,30 @@ node server.cjs
 - **Port busy**. Stop the dashboard server before uploading or using Serial Monitor. Closing the browser tab leaves the server running.
 - **Waiting for data**. Check the selected port and use the current Uno firmware. The serial bridge uses **9600 baud** and reconnects after 12 seconds without telemetry.
 - **Only temperature/humidity unavailable**. Check the DHT11 data wire on D2, supply, and ground. Check the pull-up if using a bare sensor.
+- **Blank page**. Open the dashboard through `http://127.0.0.1:3000` with the server running, not by opening `index.html` directly. Use Edge or Chrome.
+
+## Continue on another computer
+
+Clone the repository, or run `git pull` in an existing checkout. Install Node.js and Arduino IDE if they are missing. The server must run on the same computer as the USB-connected Uno. Start it as described in [Upload and connect an Arduino Uno](#upload-and-connect-an-arduino-uno).
+
+## Testing status
+
+Verified on hardware:
+
+- The sketch compiled with Arduino AVR Boards 1.8.8, DHT sensor library 1.4.7, and Adafruit Unified Sensor 1.1.15.
+- Telemetry from the four soil inputs and the DHT11 was received over COM5. The DHT11 sometimes returned `null`.
+
+Not yet verified:
+
+- Pump 1, pump 2, and grow-light relay wiring and polarity
+- Ambient light sensor and its calibration
+- Dashboard rendering in every browser. One blank page was reported.
+
+Remaining work:
+
+1. Calibrate the soil sensors. The Custom profile uses a threshold of 550 ADC.
+2. Investigate the intermittent DHT11 failures.
+3. Test the relays and loads with the bench procedure above before connecting pump and grow-light power.
 
 ## Where to make changes
 
