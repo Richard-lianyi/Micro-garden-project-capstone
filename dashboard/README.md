@@ -21,6 +21,7 @@ node server.cjs
 Requires Node.js and Windows PowerShell; no npm packages are needed.
 The serial reader retries every three seconds when a port cannot be opened.
 The dashboard marks data stale after five seconds without telemetry.
-Web controls are disabled: this version only reads hardware status.
-The Arduino firmware itself still performs automatic watering and lockout.
+Use **Water now** for one 2-second watering cycle when Arduino is connected and the pump is idle.
+The dashboard waits for Arduino to acknowledge the command. The firmware still enforces the 30-second settling period and watering lockout.
+If watering is locked, check the sensors, reservoir, and tubing. To clear the lock, stop the server, send `RESET_WATER_LOCK` with **New Line** at **9600 baud** in Arduino Serial Monitor, then close Serial Monitor and restart the server.
 LIGHT_RAW is not meaningful while A0 is disconnected. Calibrate soil thresholds.

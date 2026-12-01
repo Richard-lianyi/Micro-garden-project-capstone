@@ -1,0 +1,77 @@
+[
+  {
+    "name": "Custom · Individual control"
+  },
+  {
+    "name": "Microgreens",
+    "minT": 20,
+    "maxT": 24,
+    "minRH": 40,
+    "maxRH": 70,
+    "minHours": 16,
+    "maxHours": 16,
+    "hours": 16,
+    "minSoil": 400,
+    "soil": 460
+  },
+  {
+    "name": "Leafy greens",
+    "minT": 16,
+    "maxT": 22,
+    "minRH": 40,
+    "maxRH": 70,
+    "minHours": 12,
+    "maxHours": 16,
+    "hours": 14,
+    "minSoil": 400,
+    "soil": 480
+  },
+  {
+    "name": "Warm herbs",
+    "minT": 20,
+    "maxT": 26,
+    "minRH": 40,
+    "maxRH": 65,
+    "minHours": 12,
+    "maxHours": 16,
+    "hours": 14,
+    "minSoil": 420,
+    "soil": 510
+  },
+  {
+    "name": "Mediterranean herbs",
+    "minT": 18,
+    "maxT": 24,
+    "minRH": 35,
+    "maxRH": 60,
+    "minHours": 12,
+    "maxHours": 16,
+    "hours": 14,
+    "minSoil": 450,
+    "soil": 550
+  },
+  {
+    "name": "Fruiting seedlings",
+    "minT": 22,
+    "maxT": 28,
+    "minRH": 50,
+    "maxRH": 70,
+    "minHours": 14,
+    "maxHours": 16,
+    "hours": 15,
+    "minSoil": 400,
+    "soil": 480
+  },
+  {
+    "name": "Succulents and cacti",
+    "minT": 18,
+    "maxT": 27,
+    "minRH": 30,
+    "maxRH": 50,
+    "minHours": 12,
+    "maxHours": 16,
+    "hours": 14,
+    "minSoil": 450,
+    "soil": 580
+  }
+]
