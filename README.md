@@ -10,9 +10,9 @@ Capstone project, ELG 4912 / ELG 4913, University of Ottawa.
 
 <sub>The dashboard screenshot uses simulated sensor readings.</sub>
 
-**[Watch the one-minute demo video](docs/infomercial.mp4)**, made in the style of a TV infomercial. It shows the real system watering and switching the grow light.
+<img src="docs/images/demo.gif" width="560" alt="Water flowing into a planting tray, then the grow light being switched on and off from the dashboard">
 
-[<img src="docs/images/video-poster.jpg" width="430" alt="Opening frame of the demo video: Meet your new plant sitter">](docs/infomercial.mp4)
+A watering cycle, then the grow light switched on and off from the dashboard. The full one-minute [demo video](https://github.com/Richard-lianyi/Micro-garden-project-capstone/raw/main/docs/infomercial.mp4) (6 MB download) is made in the style of a TV infomercial.
 
 ## How it works
 
