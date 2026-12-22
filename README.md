@@ -4,11 +4,15 @@ An indoor garden that waters and lights itself. An Arduino Uno reads four soil p
 
 Capstone project, ELG 4912 / ELG 4913, University of Ottawa.
 
-| Prototype | Dashboard |
+| Final build | Dashboard |
 | --- | --- |
-| <img src="docs/images/prototype.jpg" width="330" alt="Seed tray with four soil probes wired to a breadboard, relay modules and an Arduino Uno"> | <img src="docs/images/dashboard.png" width="430" alt="Dashboard showing temperature, humidity, light and soil readings with controls for two pumps"> |
+| <img src="docs/images/greenhouse.jpg" width="430" alt="Tabletop greenhouse with two planting trays, soil probes, tubing and a water reservoir"> | <img src="docs/images/dashboard.png" width="330" alt="Dashboard showing temperature, humidity, light and soil readings with controls for two pumps"> |
 
 <sub>The dashboard screenshot uses simulated sensor readings.</sub>
+
+**[Watch the one-minute demo video](docs/infomercial.mp4)**, made in the style of a TV infomercial. It shows the real system watering and switching the grow light.
+
+[<img src="docs/images/video-poster.jpg" width="430" alt="Opening frame of the demo video: Meet your new plant sitter">](docs/infomercial.mp4)
 
 ## How it works
 
@@ -33,7 +37,7 @@ flowchart LR
 
 The control loop runs on the Arduino, so watering and lighting keep working when the computer is disconnected. The dashboard only observes and sends commands.
 
-**Watering.** Each soil probe is assigned to one of the two pumps. When a pump's probes read dry, it runs for 2 seconds, then waits 30 seconds for the water to soak in before checking again. After 3 cycles without the soil recovering, that pump locks until someone inspects it and resets it. This keeps a loose probe or an empty reservoir from flooding the tray.
+**Watering.** Each soil probe is assigned to one of the two pumps. When a pump's probes read dry, it runs for 2 seconds, then waits 30 seconds for the water to soak in before checking again. After 3 cycles without the soil recovering, that pump locks until someone inspects it and resets it. This limits how much a faulty probe can overwater the tray.
 
 **Lighting.** The grow light turns on only inside a daily window centred on noon, and only when ambient light is low. Separate on and off levels stop it from flickering at the threshold.
 
@@ -57,17 +61,36 @@ You need Windows, [Node.js](https://nodejs.org), and an Arduino Uno. There are n
 
 Without a board attached, the page still opens and shows the plant presets. Wiring, calibration and troubleshooting are in the [setup guide](dashboard/README.md).
 
-## Results
+## From bench to greenhouse
 
-The first-phase prototype (ELG 4912) was measured against its requirements in the [post-performance analysis](docs/post-performance-analysis.pdf):
+The project ran over two terms. The first proved the idea on an open bench. The second turned it into an enclosed system.
 
-| Metric | Target | Reported |
+<img src="docs/images/bench-prototype.jpg" width="260" alt="First prototype: a seed tray with four soil probes wired to a breadboard, relay modules and an Arduino Uno">
+
+| | First prototype (ELG 4912) | Final build (ELG 4913) |
 | --- | --- | --- |
-| Continuous operation | ≥ 72 h | 72 h |
-| System uptime | ≥ 95% | ~98% |
-| Irrigation success rate | ≥ 90% | ~95% |
+| Setup | Open bench | Tabletop greenhouse with reservoir and drainage |
+| Irrigation | One pump | Two pumps with assignable probes |
+| Endurance trial | 72 h | 72 h |
+| System uptime | ~98% | Not calculated |
+| Irrigation success rate | ~95% | Works in automatic and manual modes; rate not measured |
+| Total cost | CAD 160.45 | CAD 197.50 |
 
-The dual-pump firmware and local dashboard came in the second phase. The setup guide lists [what has been verified on hardware and what has not](dashboard/README.md#testing-status).
+Results are as reported by the team in the [first](docs/elg4912/post-performance-analysis.pdf) and [final](docs/elg4913/post-performance-analysis.pdf) post-performance analyses.
+
+### What we learned
+
+- **Measure flow before choosing a pump.** The first pump delivered too much water, and unevenly. Short timed bursts and separate zones now keep each dose small.
+- **Fix the enclosure layout before buying parts.** The original grow light did not fit the greenhouse.
+- **Check boards and serial ports early.** Some Arduino boards failed or would not connect, which cost integration time.
+
+### What we would add next
+
+- Detect a faulty or disconnected soil probe and stop watering that zone
+- Save readings over time, so uptime and watering accuracy can be calculated
+- Sense the reservoir level, so a pump cannot run dry
+
+The setup guide lists [what has been verified on hardware and what has not](dashboard/README.md#testing-status).
 
 ## Repository layout
 
@@ -77,10 +100,17 @@ The dual-pump firmware and local dashboard came in the second phase. The setup g
 | [`server.cjs`](server.cjs), [`serial-reader.ps1`](serial-reader.ps1) | Local API and USB serial bridge |
 | [`dashboard/`](dashboard) | Web dashboard, plant presets, setup guide |
 | [`prototypes/`](prototypes) | Early single-pump and four-pump test sketches |
-| [`docs/`](docs) | [Architecture](docs/architecture.pdf), [project plan](docs/project-plan.pdf), [post-performance analysis](docs/post-performance-analysis.pdf), [final presentation](docs/elg4912-final-presentation.pptx) |
+| [`docs/elg4913/`](docs/elg4913) | Final reports: [architecture](docs/elg4913/architecture.pdf), [project plan](docs/elg4913/project-plan.pdf), [post-performance analysis](docs/elg4913/post-performance-analysis.pdf) |
+| [`docs/elg4912/`](docs/elg4912) | First-term reports: [architecture](docs/elg4912/architecture.pdf), [project plan](docs/elg4912/project-plan.pdf), [post-performance analysis](docs/elg4912/post-performance-analysis.pdf), [presentation](docs/elg4912/final-presentation.pptx) |
 
-More build photos are in the [prototype folder on Google Drive](https://drive.google.com/drive/folders/13bwW84Rvh4G-Fw1Pru08RFwvQtQt2cRF).
+More photos of the first prototype are in the [prototype folder on Google Drive](https://drive.google.com/drive/folders/13bwW84Rvh4G-Fw1Pru08RFwvQtQt2cRF).
 
 ## Team
 
-Lianyi (Richard) Chen, Mohammad Abbas, Hongru (Alan) Wang, Rafiullah Hamdard, Jonathan Aguilera
+| Member | Main responsibilities |
+| --- | --- |
+| Lianyi (Richard) Chen | Hardware and software development |
+| Mohammad Abbas | Software development, data analysis |
+| Jonathan Aguilera | Software development, data analysis |
+| Hongru (Alan) Wang | Hardware development, data analysis |
+| Rafiullah Hamdard | Documentation, data analysis |

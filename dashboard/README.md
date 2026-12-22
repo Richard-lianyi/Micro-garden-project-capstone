@@ -53,18 +53,22 @@ Verified on hardware:
 
 - The sketch compiled with Arduino AVR Boards 1.8.8, DHT sensor library 1.4.7, and Adafruit Unified Sensor 1.1.15.
 - Telemetry from the four soil inputs and the DHT11 was received over COM5. The DHT11 sometimes returned `null`.
+- Both pumps run two-second cycles, and the grow light responds to On, Off and Auto.
+- The ambient light sensor was calibrated on the final build: 522 covered, 892 uncovered, on at 40%.
+- The team reported a 72-hour endurance trial.
 
 Not yet verified:
 
-- Pump 1, pump 2, and grow-light relay wiring and polarity
-- Ambient light sensor and its calibration
+- Behavior with a disconnected or faulty soil probe
+- Water delivered per cycle and how evenly it spreads
+- Saved settings after a power cut
 - Dashboard rendering in every browser. One blank page was reported.
 
 Remaining work:
 
 1. Calibrate the soil sensors. The Custom profile uses a threshold of 550 ADC.
 2. Investigate the intermittent DHT11 failures.
-3. Test the relays and loads with the bench procedure above before connecting pump and grow-light power.
+3. Save telemetry over time, so uptime and watering accuracy can be calculated.
 
 ## Where to make changes
 
